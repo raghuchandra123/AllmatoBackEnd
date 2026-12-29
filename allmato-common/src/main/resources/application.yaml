@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: allmato-common
+aws:
+  region: eu-north-1
