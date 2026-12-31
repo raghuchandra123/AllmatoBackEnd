@@ -1,4 +1,4 @@
-package www.almato.com.service;
+package www.almato.com.helper;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -10,7 +10,7 @@ import software.amazon.awssdk.services.dynamodb.model.KeysAndAttributes;
 import java.util.*;
 
 @Component
-public class AllmatoService {
+public class AllmatoHelper {
 
     @Value("${db.menu-table}")
     private String menuTable;

@@ -1,5 +1,6 @@
 package com.allmato.common.config;
 
+import com.allmato.common.table.Item;
 import com.allmato.common.table.Order;
 import com.allmato.common.table.RestaurantBusiness;
 import org.springframework.beans.factory.annotation.Value;
@@ -51,8 +52,18 @@ public class DynamoDBConfig {
     }
 
     @Bean
+    public DynamoDbTable<Item> getCombinedMenuTable(DynamoDbEnhancedClient enhancedClient) {
+        return enhancedClient.table("CombinedMenu", TableSchema.fromBean(Item.class));
+    }
+
+    @Bean
     public DynamoDbIndex<RestaurantBusiness> getGSIIndex(DynamoDbTable<RestaurantBusiness> restaurantBusinessTable) {
         return restaurantBusinessTable.index("GSI");
+    }
+
+    @Bean
+    public DynamoDbIndex<Item> getCombineMenuGSIIndex(DynamoDbTable<Item> combinedMenuTable) {
+        return combinedMenuTable.index("GSI");
     }
 
 }
